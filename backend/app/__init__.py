@@ -6,9 +6,11 @@ from app.routes.career import career_bp
 from app.routes.roadmap import roadmap_bp
 from app.routes.career_guidance import career_guidance_bp
 from app.routes.career_chat import career_chat_bp
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__)
     app.config.from_object(Config)
+    if test_config:
+        app.config.update(test_config)
     CORS(
         app,
         resources={

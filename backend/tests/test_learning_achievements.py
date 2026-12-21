@@ -16,12 +16,10 @@ from app.services.achievement_service import (
 
 
 def setup_test_app():
-    app = create_app()
-    app.config.update(
-        TESTING=True,
-        SQLALCHEMY_DATABASE_URI="sqlite:///:memory:",
-    )
-    return app
+    return create_app({
+        "TESTING": True,
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+    })
 
 
 def test_empty_activity_has_zero_streak():

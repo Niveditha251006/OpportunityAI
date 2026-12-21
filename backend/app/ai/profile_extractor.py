@@ -9,9 +9,11 @@ from google.genai import errors
 
 load_dotenv()
 
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+def get_gemini_client():
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        return None
+    return genai.Client(api_key=api_key)
 
 
 def _fallback_extract_student_profile(text: str) -> dict:
@@ -176,6 +178,10 @@ Rules:
 Student text:
 {text}
 """
+
+    client = get_gemini_client()
+    if client is None:
+        return _fallback_extract_student_profile(text)
 
     max_retries = 3
 
