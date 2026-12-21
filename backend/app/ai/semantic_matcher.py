@@ -1,27 +1,32 @@
-from functools import lru_cache
-
-from sentence_transformers import SentenceTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-
-
-@lru_cache(maxsize=1)
-def get_model():
-    return SentenceTransformer("all-MiniLM-L6-v2")
 
 
 def calculate_similarity(
     student_text: str,
     opportunity_text: str
 ) -> float:
-    model = get_model()
+    student_text = (student_text or "").strip()
+    opportunity_text = (opportunity_text or "").strip()
 
-    embeddings = model.encode(
-        [student_text, opportunity_text]
+    if not student_text or not opportunity_text:
+        return 0.0
+
+    vectorizer = TfidfVectorizer(
+        stop_words="english",
+        ngram_range=(1, 2)
     )
 
+    try:
+        vectors = vectorizer.fit_transform(
+            [student_text, opportunity_text]
+        )
+    except ValueError:
+        return 0.0
+
     similarity = cosine_similarity(
-        [embeddings[0]],
-        [embeddings[1]]
+        vectors[0:1],
+        vectors[1:2]
     )[0][0]
 
     return float(similarity)
