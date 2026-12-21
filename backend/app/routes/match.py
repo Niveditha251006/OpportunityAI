@@ -81,7 +81,6 @@ def match_opportunities():
         for part in profile_parts
         if part is not None and str(part).strip()
     )
-
     results = []
 
     for opportunity in Opportunity.query.all():
@@ -96,6 +95,10 @@ def match_opportunities():
             opportunity,
         )
 
+        result["eligible"] = (
+            result["eligibility_status"] == "ELIGIBLE"
+        )
+
         results.append({
             "id": result["opportunity_id"],
             "title": result["title"],
@@ -108,7 +111,6 @@ def match_opportunities():
             "matched_interests": result["matched_interests"],
             "explanation": result["explanation"],
         })
-
     results = rank_matches(results)
 
     return jsonify({
