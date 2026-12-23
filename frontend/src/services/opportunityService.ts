@@ -3,7 +3,7 @@ import type {
   OpportunitiesResponse,
 } from '../types/opportunity'
 
-const API_BASE_URL = 'https://oppurtunity-ai-ne4x.onrender.com/api/v1'
+const API_BASE_URL = 'https://oppurtunity-ai.onrender.com/api/v1'
 
 export async function getOpportunities(): Promise<Opportunity[]> {
   const response = await fetch(`${API_BASE_URL}/opportunities`)

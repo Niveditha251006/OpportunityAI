@@ -1,5 +1,5 @@
 
-const API_BASE_URL = 'https://oppurtunity-ai-ne4x.onrender.com/api/v1'
+const API_BASE_URL = 'https://oppurtunity-ai.onrender.com/api/v1'
 
 export interface CareerGoal {
   id: number
