@@ -8,6 +8,8 @@ export interface Opportunity {
   fields: string | null;
   states: string | null;
   max_income: number | null;
+  eligibility_criteria_verified: boolean;
+  deadline: string | null;
   amount: number | null;
   application_url: string | null;
   source_url: string | null;

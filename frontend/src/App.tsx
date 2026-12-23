@@ -710,7 +710,25 @@ setChatHistory((previous) => [
                       </strong>
                     </div>
                   </div>
+<div className="details">
+  <div>
+    <span>Application deadline</span>
+    <strong>
+      {opportunity.deadline
+        ? new Date(`${opportunity.deadline}T00:00:00`).toLocaleDateString('en-IN')
+        : 'Not specified'}
+    </strong>
+  </div>
 
+  <div>
+    <span>Eligibility verification</span>
+    <strong>
+      {opportunity.eligibility_criteria_verified
+        ? 'Criteria verified'
+        : 'Additional verification required'}
+    </strong>
+  </div>
+</div>
                   <div className="matchInfo">
                     <div className="matchLabel">
                       <span>AI match score</span>
