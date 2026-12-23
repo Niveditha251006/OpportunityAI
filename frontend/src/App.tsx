@@ -696,10 +696,11 @@ setChatHistory((previous) => [
                   <div className="details">
                     <div>
                       <span>Amount</span>
-                      <strong>
-                        ₹
-                        {Number(opportunity.amount).toLocaleString('en-IN')}
-                      </strong>
+                    <strong>
+                         {opportunity.amount != null
+                      ? `₹${Number(opportunity.amount).toLocaleString('en-IN')}`
+                               : 'Varies by study year'}
+                    </strong>
                     </div>
 
                     <div>
