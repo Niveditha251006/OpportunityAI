@@ -26,6 +26,7 @@ def make_opportunity(**overrides):
         "max_income": Decimal("500000"),
         "rural_eligible": False,
         "first_generation_eligible": False,
+        "eligibility_criteria_verified": True,
     }
     data.update(overrides)
     return SimpleNamespace(**data)
@@ -163,3 +164,14 @@ def test_confirmed_failure_takes_precedence_over_missing_information():
     opportunity = make_opportunity(rural_eligible=True)
 
     assert get_eligibility_status(student, opportunity) == "INELIGIBLE"
+
+
+def test_unverified_opportunity_needs_information():
+    student = make_student()
+    opportunity = make_opportunity(
+        eligibility_criteria_verified=False
+    )
+
+    assert get_eligibility_status(
+        student, opportunity
+    ) == "NEEDS_INFORMATION"

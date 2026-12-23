@@ -10,6 +10,14 @@ def get_missing_information(
     """Identify unknown student details needed for configured checks."""
     missing = []
 
+    if not getattr(
+        opportunity,
+        "eligibility_criteria_verified",
+        False
+    ):
+        missing.append(
+            "Opportunity eligibility criteria have not been fully verified."
+        )
     if (
         opportunity.min_income is not None
         or opportunity.max_income is not None

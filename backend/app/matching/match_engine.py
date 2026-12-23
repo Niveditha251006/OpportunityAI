@@ -1,7 +1,11 @@
 
 from app.ai.opportunity_text import build_opportunity_text
 from app.ai.semantic_matcher import calculate_similarity
-from app.matching.eligibility import check_eligibility
+from app.matching.eligibility import (
+    check_eligibility,
+    get_missing_information,
+    get_eligibility_status,
+)
 
 
 def calculate_interest_match(student_profile, opportunity_text):
@@ -57,7 +61,15 @@ def build_match_result(student_profile, opportunity, student_text):
         student_profile,
         opportunity,
     )
-
+    missing_information = get_missing_information(
+        student_profile,
+        opportunity,
+    )
+    eligibility_status = get_eligibility_status(
+        student_profile,
+        opportunity,
+    )
+    eligible = eligibility_status == "ELIGIBLE"
     opportunity_text = build_opportunity_text(opportunity)
 
     similarity = calculate_similarity(
@@ -72,12 +84,17 @@ def build_match_result(student_profile, opportunity, student_text):
 
     explanation = []
 
-    if eligible:
+    if eligible and not missing_information:
         explanation.append(
             "All eligibility checks represented in the database passed."
         )
     else:
         explanation.extend(reasons)
+        explanation.extend(
+            message
+            for message in missing_information
+            if message not in explanation
+        )
 
     if matched_interests:
         explanation.append(
@@ -100,4 +117,5 @@ def build_match_result(student_profile, opportunity, student_text):
         "interest_match": interest_match,
         "matched_interests": matched_interests,
         "explanation": explanation,
+        "eligibility_status": eligibility_status,
     }

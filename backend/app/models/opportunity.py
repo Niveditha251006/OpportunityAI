@@ -24,6 +24,13 @@ class Opportunity(db.Model):
 
     rural_eligible = db.Column(db.Boolean, default=False)
     first_generation_eligible = db.Column(db.Boolean, default=False)
+   
+    eligibility_criteria_verified = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False,
+    ) 
+ 
 
     deadline = db.Column(db.DateTime)
     amount = db.Column(db.Numeric(12, 2))
