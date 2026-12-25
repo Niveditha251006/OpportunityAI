@@ -1,6 +1,6 @@
-
 from app.models.opportunity import Opportunity
 from app.schemas.student import StudentProfile
+from app.matching.academic_relevance import field_is_compatible
 
 
 def get_missing_information(
@@ -110,45 +110,10 @@ def check_eligibility(
         and opportunity.fields
         and opportunity.fields.strip().casefold() != "all"
     ):
-        student_field = student.field.strip().casefold()
-
-        opportunity_fields = {
-            item.strip().casefold()
-            for item in opportunity.fields.split(",")
-            if item.strip()
-        }
-
-        field_groups = {
-            "engineering": {
-                "engineering",
-                "computer science",
-                "cse",
-                "information technology",
-                "it",
-                "software engineering",
-                "electronics",
-                "electrical engineering",
-                "mechanical engineering",
-                "civil engineering",
-            },
-            "technology": {
-                "technology",
-                "computer science",
-                "cse",
-                "information technology",
-                "it",
-                "software engineering",
-            },
-        }
-
-        student_aliases = {student_field}
-
-        for group_name, group_fields in field_groups.items():
-            if student_field in group_fields:
-                student_aliases.add(group_name)
-                student_aliases.update(group_fields)
-
-        if not opportunity_fields.intersection(student_aliases):
+        if not field_is_compatible(
+            student.field,
+            opportunity.fields,
+        ):
             reasons.append("Field of study does not match.")
 
     # State check: compare complete comma-separated state names

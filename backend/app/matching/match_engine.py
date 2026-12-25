@@ -1,4 +1,4 @@
-
+from app.matching.academic_relevance import calculate_academic_relevance
 from app.ai.opportunity_text import build_opportunity_text
 from app.ai.semantic_matcher import calculate_similarity
 from app.matching.eligibility import (
@@ -81,7 +81,10 @@ def build_match_result(student_profile, opportunity, student_text):
         student_profile,
         opportunity_text,
     )
-
+    academic_relevance = calculate_academic_relevance(
+        student_profile,
+        opportunity,
+    )
     explanation = []
 
     if eligible and not missing_information:
@@ -118,4 +121,5 @@ def build_match_result(student_profile, opportunity, student_text):
         "matched_interests": matched_interests,
         "explanation": explanation,
         "eligibility_status": eligibility_status,
+        "academic_relevance": academic_relevance,
     }
